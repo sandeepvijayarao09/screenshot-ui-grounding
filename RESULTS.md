@@ -60,6 +60,10 @@ the layout shift. On these layouts the LoRA model's mean click error (0.021) is 
 | final loss (EMA) | 0.740 |
 | MPS driver memory | 2.51 GB at the end |
 
+The training-run figures above (wall time, final loss, MPS memory) and the step-500 probe below come from the
+training log in `runs/`, which is not committed; they cannot be recomputed from the repo. The Qwen-3B vs LoRA
+paired differences and the layout-prior counts are recomputed by `scripts/extra_stats.py` (`results/extra_stats.json`).
+
 Checkpoint probe at step 500 (first 96 items of each split): test_seen 54.2%, test_heldout 5.2%. The held-out
 number barely moves between step 500 and step 1500 (6.9% on all 900), while test_seen rises; more training on the
 same 8 layouts mostly helps those layouts.

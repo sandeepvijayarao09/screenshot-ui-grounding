@@ -1,0 +1,28 @@
+{
+ "qwen3b_minus_lora_heldout": {
+  "n": 900,
+  "diff": 0.7755555555555556,
+  "ci": [
+   0.7444444444444445,
+   0.8066666666666666
+  ],
+  "only_a": 12,
+  "only_b": 710
+ },
+ "qwen3b_minus_lora_seen": {
+  "n": 1800,
+  "diff": 0.24555555555555555,
+  "ci": [
+   0.21722222222222223,
+   0.2722222222222222
+  ],
+  "only_a": 109,
+  "only_b": 551
+ },
+ "lora_heldout_layout_prior": {
+  "n_items": 900,
+  "distinct_outputs": 631,
+  "most_common": "(976, 40)",
+  "most_common_count": 30
+ }
+}
