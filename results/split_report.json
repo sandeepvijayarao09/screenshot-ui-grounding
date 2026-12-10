@@ -1,0 +1,93 @@
+{
+  "splits": {
+    "train": {
+      "instructions": 11980,
+      "screenshots": 2000,
+      "families": [
+        "chat",
+        "dashboard",
+        "files",
+        "inbox",
+        "login",
+        "settings",
+        "shop",
+        "todo"
+      ],
+      "by_type": {
+        "menu": 2495,
+        "icon": 2253,
+        "input": 1197,
+        "button": 1689,
+        "link": 2049,
+        "tab": 1066,
+        "checkbox": 725,
+        "toggle": 391,
+        "dropdown": 115
+      },
+      "elements_per_screenshot": {
+        "min": 4,
+        "max": 24,
+        "mean": 13.36
+      }
+    },
+    "test_seen": {
+      "instructions": 1800,
+      "screenshots": 600,
+      "families": [
+        "chat",
+        "dashboard",
+        "files",
+        "inbox",
+        "login",
+        "settings",
+        "shop",
+        "todo"
+      ],
+      "by_type": {
+        "icon": 313,
+        "menu": 399,
+        "input": 185,
+        "button": 251,
+        "tab": 152,
+        "link": 322,
+        "checkbox": 111,
+        "toggle": 50,
+        "dropdown": 17
+      },
+      "elements_per_screenshot": {
+        "min": 5,
+        "max": 24,
+        "mean": 13.43
+      }
+    },
+    "test_heldout": {
+      "instructions": 900,
+      "screenshots": 300,
+      "families": [
+        "admin",
+        "calendar",
+        "checkout",
+        "music"
+      ],
+      "by_type": {
+        "link": 176,
+        "button": 145,
+        "icon": 239,
+        "input": 112,
+        "dropdown": 31,
+        "tab": 123,
+        "checkbox": 13,
+        "menu": 61
+      },
+      "elements_per_screenshot": {
+        "min": 10,
+        "max": 21,
+        "mean": 14.76
+      }
+    }
+  },
+  "heldout_family_overlap_with_train": [],
+  "identical_screenshots_train_vs_test_seen": 0,
+  "identical_screenshots_train_vs_test_heldout": 0,
+  "test_seen_instruction_strings_also_in_train": 0.998
+}

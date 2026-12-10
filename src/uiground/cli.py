@@ -56,6 +56,10 @@ def main(argv: list[str] | None = None) -> None:
     ex.add_argument("--out", default="docs/failures")
     ex.add_argument("--n", type=int, default=8)
 
+    lc = sub.add_parser("leakcheck", help="verify the split is leak-free and write results/split_report.json")
+    lc.add_argument("--data", default="data")
+    lc.add_argument("--out", default="results/split_report.json")
+
     a = ap.parse_args(argv)
     if a.cmd == "gen":
         from .render import render_split
@@ -76,6 +80,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "report":
         from .metrics import report_cli
         report_cli(a)
+    elif a.cmd == "leakcheck":
+        from .leakcheck import main as lc_main
+        lc_main(a.data, a.out)
     elif a.cmd == "examples":
         from .viz import draw_failures
         draw_failures(Path(a.data), Path(a.preds), Path(a.out), a.n)
