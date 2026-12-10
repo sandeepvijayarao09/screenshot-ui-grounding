@@ -1,0 +1,58 @@
+[
+  {
+    "file": "checkout-200032-2.png",
+    "instruction": "Tap the Place order button",
+    "type": "button",
+    "family": "checkout",
+    "raw": "(341, 610)"
+  },
+  {
+    "file": "checkout-200068-2.png",
+    "instruction": "Tick the 'Save this address' checkbox",
+    "type": "checkbox",
+    "family": "checkout",
+    "raw": "(210, 592)"
+  },
+  {
+    "file": "checkout-200055-2.png",
+    "instruction": "Click the Shipping method menu",
+    "type": "dropdown",
+    "family": "checkout",
+    "raw": "(250, 450)"
+  },
+  {
+    "file": "music-200001-1.png",
+    "instruction": "Press the like icon",
+    "type": "icon",
+    "family": "music",
+    "raw": "(600, 480)"
+  },
+  {
+    "file": "admin-200042-2.png",
+    "instruction": "Select the Filter users text box",
+    "type": "input",
+    "family": "admin",
+    "raw": "(250, 56)"
+  },
+  {
+    "file": "admin-200055-0.png",
+    "instruction": "Open the 'Edit Felix Wagner' link",
+    "type": "link",
+    "family": "admin",
+    "raw": "(100, 285)"
+  },
+  {
+    "file": "music-200042-2.png",
+    "instruction": "Open Road trip in the sidebar",
+    "type": "menu",
+    "family": "music",
+    "raw": "(920, 225)"
+  },
+  {
+    "file": "checkout-200003-1.png",
+    "instruction": "Open the Payment tab",
+    "type": "tab",
+    "family": "checkout",
+    "raw": "(376, 132)"
+  }
+]

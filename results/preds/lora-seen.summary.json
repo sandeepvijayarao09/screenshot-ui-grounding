@@ -1,0 +1,9 @@
+{
+  "split": "test_seen",
+  "n": 1800,
+  "accuracy": 0.6055555555555555,
+  "parse_rate": 1.0,
+  "seconds": 243.7,
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "adapter": "runs/lora-text"
+}
