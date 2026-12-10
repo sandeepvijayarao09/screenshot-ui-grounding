@@ -8,7 +8,7 @@ This repo is a synthetic screenshot benchmark with a leak-free split by layout, 
 an evaluation with screenshot-clustered bootstrap CIs. Short answer: **it learns the layouts it was trained on
 (0.1% -> 60.6%), but on the 4 held-out layouts it gets only 6.9%**. Most of what it learned is where things sit
 in the familiar layouts, not how to read the screen. A 3B model pre-trained on grounding data, with no
-fine-tuning, does far better on the held-out layouts (84.4% vs 6.9%).
+fine-tuning, does far better on the held-out layouts (84.4% vs 6.9% held-out; 85.1% vs 60.6% on the training layouts).
 
 ## Headline (held-out layouts: 900 instructions, 300 screenshots, 4 families never seen in training)
 

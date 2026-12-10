@@ -1,0 +1,9 @@
+{
+  "split": "test_seen",
+  "n": 1800,
+  "accuracy": 0.8511111111111112,
+  "parse_rate": 0.9983333333333333,
+  "seconds": 2102.1,
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "adapter": null
+}

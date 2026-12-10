@@ -37,12 +37,15 @@ Full breakdowns by type / density / size / family: [results/report-heldout.md](r
 | screen centre | 1800 | 1.3% | 0.8 - 1.8% | 100% | 0.289 |
 | SmolVLM-256M zero-shot | 1800 | 0.1% | 0.0 - 0.2% | 18.4% | 0.403 |
 | **SmolVLM-256M + LoRA** | 1800 | **60.6%** | **58.1 - 63.1%** | 100% | 0.021 |
-| Qwen2.5-VL-3B zero-shot (reference) | 1800 | TBD (running) | | | |
+| Qwen2.5-VL-3B zero-shot (reference) | 1800 | 85.1% | 83.3 - 86.9% | 99.8% | 0.033 |
 
 Paired LoRA - zero-shot +60.5 pts (CI +58.1 to +63.0; 1089 vs 0 discordant). LoRA by type: dropdown 17/17,
 input 86.5%, menu 79.4%, button 69.7%, tab 68.4%, toggle 52.0%, link 49.1%, icon 40.6%, checkbox 5.4% (6/111).
 By target size: large 80.0%, small 59.7%, tiny 38.7%. Full breakdowns: [results/report-seen.md](results/report-seen.md).
-The gap between 60.6% here and 6.9% on held-out layouts is the main finding.
+The gap between 60.6% here and 6.9% on held-out layouts is the main finding. Qwen-3B - LoRA here is +24.6 pts
+(CI +21.7 to +27.2; 551 vs 109 discordant), much less than on held-out layouts (+77.6). Qwen scores about the same on
+both splits (85.1% vs 84.4%), which suggests the held-out layouts are not harder; the LoRA model's drop comes from
+the layout shift. On these layouts the LoRA model's mean click error (0.021) is lower than Qwen's (0.033) despite more misses, so some of Qwen's misses are far off.
 
 ## Training run
 
