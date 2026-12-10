@@ -1,0 +1,9 @@
+{
+  "split": "test_heldout",
+  "n": 900,
+  "accuracy": 0.0077777777777777776,
+  "parse_rate": 1.0,
+  "seconds": 0.0,
+  "model": "center",
+  "adapter": null
+}

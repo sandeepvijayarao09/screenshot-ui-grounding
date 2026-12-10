@@ -1,0 +1,9 @@
+{
+  "split": "test_seen",
+  "n": 1800,
+  "accuracy": 0.006111111111111111,
+  "parse_rate": 1.0,
+  "seconds": 0.0,
+  "model": "random",
+  "adapter": null
+}

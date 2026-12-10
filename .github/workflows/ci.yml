@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: install (CPU torch)
+        run: |
+          uv venv --python 3.12
+          uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -e ".[dev]"
+          uv run --no-sync playwright install --with-deps chromium
+      - name: unit + integration tests
+        run: uv run --no-sync pytest -q
+      - name: leak check + metrics on committed predictions
+        run: |
+          uv run --no-sync uiground report zeroshot=results/preds/zeroshot-heldout.jsonl lora=results/preds/lora-heldout.jsonl --pair zeroshot lora --boot 500 --json /tmp/r.json
+          uv run --no-sync python scripts/check_results.py /tmp/r.json

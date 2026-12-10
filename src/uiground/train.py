@@ -33,7 +33,7 @@ class Collator:
         tok.padding_side = "right"
         texts = [chat_prompt(self.p, r["instruction"]) + self.answer(r) for r in batch]
         ims = [[Image.open(self.data_dir / "train" / r["image"]).convert("RGB")] for r in batch]
-        enc = self.p(text=texts, images=ims, return_tensors="pt", padding=True)
+        enc = self.p(text=texts, images=ims, return_tensors="pt", padding=True, pad_to_multiple_of=32)
         labels = torch.full_like(enc["input_ids"], -100)
         lengths = enc["attention_mask"].sum(1)
         for i, r in enumerate(batch):
@@ -115,6 +115,11 @@ def train(a) -> dict:
             if step % 10 == 0 or step == 1:
                 rec = {"step": step, "loss": round(lv, 4), "ema": round(ema, 4), "lr": opt.param_groups[0]["lr"],
                        "elapsed_s": round(time.time() - t0, 1)}
+                if device == "mps":
+                    # variable-length batches make the MPS allocator cache grow without bound (16 GB by step 80
+                    # in the first attempt, which pushed the Mac into swap); release cached blocks regularly.
+                    torch.mps.empty_cache()
+                    rec["mps_driver_gb"] = round(torch.mps.driver_allocated_memory() / 1e9, 2)
                 log.write(json.dumps(rec) + "\n")
                 log.flush()
                 if step % 50 == 0 or step == 1:

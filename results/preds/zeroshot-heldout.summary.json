@@ -1,0 +1,9 @@
+{
+  "split": "test_heldout",
+  "n": 900,
+  "accuracy": 0.0,
+  "parse_rate": 0.18333333333333332,
+  "seconds": 152.4,
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "adapter": null
+}

@@ -26,6 +26,21 @@ def run_eval(a) -> dict:
         for r in recs:
             pt = (rng.random(), rng.random()) if a.baseline == "random" else (0.5, 0.5)
             rows.append({**{k: r[k] for k in KEEP}, "raw": "", "point": pt, "hit": hit(pt, r["bbox"], r["width"], r["height"])})
+    elif "qwen" in a.model.lower():
+        from . import qwen
+        from .model import open_image, pick_device
+        dev = pick_device(a.device)
+        model, proc = qwen.load(a.model, dev)
+        bs = 4
+        for i in range(0, len(recs), bs):
+            chunk = recs[i:i + bs]
+            ims = [open_image(data, a.split, r["image"]) for r in chunk]
+            for r, (raw, pt) in zip(chunk, qwen.predict(model, proc, dev, ims, [r["instruction"] for r in chunk])):
+                rows.append({**{k: r[k] for k in KEEP}, "raw": raw, "point": pt,
+                             "hit": hit(pt, r["bbox"], r["width"], r["height"])})
+            if (i // bs) % 20 == 0:
+                print(f"[eval] {len(rows)}/{len(recs)} acc={sum(x['hit'] for x in rows) / len(rows):.3f} "
+                      f"{time.time() - t0:.0f}s", flush=True)
     else:
         from .model import load, open_image, predict
         model, proc, dev = load(a.model, a.adapter, a.device, a.image_edge)
