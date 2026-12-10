@@ -24,7 +24,7 @@ transfer, so the split is the most important design decision.
 
 ## Model and training
 - **Model.** SmolVLM-256M-Instruct (SigLIP-93M vision encoder + pixel-shuffle connector + SmolLM2-135M).
-  Small enough to LoRA-train on a laptop GPU (Apple M5 Pro, MPS) in under an hour.
+  Small enough to LoRA-train on a laptop GPU (Apple M5 Pro, MPS) (one epoch, 1500 steps x batch 8, took 100 min).
 - **Images.** Processor `longest_edge=1024` -> 2x2 tiles of 512 px + one global view = 320 visual tokens.
   The default (2048) gives 4x larger sequences; 512 makes 12 px text unreadable.
 - **Output format.** `(x, y)` integers on a 0-999 grid relative to width/height, so viewport size does not
@@ -52,4 +52,4 @@ transfer, so the split is the most important design decision.
 - Synthetic pages are cleaner than real apps: no images, ads, real icon sets, or overlapping popups. Accuracy
   on ScreenSpot-style real screenshots is not measured here.
 - Single-step grounding only; no multi-step agent loop.
-- One training seed for the headline run (training takes ~45 min on this laptop); seed variance is not measured.
+- One training seed for the headline run (training takes 100 min on this laptop); seed variance is not measured.
