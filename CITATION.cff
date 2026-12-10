@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "screenshot-ui-grounding: a layout-split synthetic benchmark and LoRA fine-tune of a small VLM for GUI click grounding"
+authors:
+  - family-names: Vijayarao
+    given-names: Sandeep
+type: software
+license: MIT
+version: 0.1.0
+repository-code: "https://github.com/sandeepvijayarao09/screenshot-ui-grounding"

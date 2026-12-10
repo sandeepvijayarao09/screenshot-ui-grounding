@@ -75,7 +75,7 @@ is `(976, 40)`, the top-right corner (30 of 900).
 
 ```bash
 uv sync --extra dev && uv run playwright install chromium
-uv run pytest -q                 # 22 tests (generator, parser, metrics, render, collator masking)
+uv run pytest -q                 # 23 tests (generator, parser, metrics, render, collator masking, RESULTS.md extra stats)
 bash scripts/demo.sh             # tiny end-to-end run: gen -> leakcheck -> eval -> 30-step LoRA -> report
 bash scripts/reproduce.sh        # full RESULTS.md: data, baselines, Qwen reference, 1500-step LoRA, reports, gallery
 ```

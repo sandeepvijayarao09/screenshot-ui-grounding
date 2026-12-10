@@ -79,3 +79,23 @@ def test_density_buckets():
     assert bucket(4, DENSITY_BINS).startswith("sparse")
     assert bucket(12, DENSITY_BINS).startswith("medium")
     assert bucket(24, DENSITY_BINS).startswith("dense")
+
+
+def test_extra_stats_match_results_md():
+    """scripts/extra_stats.py recomputes the RESULTS.md Qwen-vs-LoRA and layout-prior numbers from committed preds."""
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("extra_stats", root / "scripts" / "extra_stats.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    res = mod.compute(n_boot=2000)
+    text = (root / "RESULTS.md").read_text().replace("\n", " ")
+    for split in ("heldout", "seen"):
+        p = res[f"qwen3b_minus_lora_{split}"]
+        assert f"+{100 * p['diff']:.1f} pts" in text
+        assert f"(CI +{100 * p['ci'][0]:.1f} to +{100 * p['ci'][1]:.1f}; {p['only_b']} vs {p['only_a']} discordant)" in text
+    lp = res["lora_heldout_layout_prior"]
+    assert f"{lp['distinct_outputs']} distinct outputs for {lp['n_items']} items" in text
+    assert f"`{lp['most_common']}` (top-right, {lp['most_common_count']} times)" in text

@@ -30,3 +30,4 @@ uv run uiground report random=$P/random-heldout.jsonl center=$P/center-heldout.j
 uv run uiground report random=$P/random-seen.jsonl center=$P/center-seen.jsonl zeroshot=$P/zeroshot-seen.jsonl \
   qwen3b-zeroshot=$P/qwen3b-seen.jsonl lora=$P/lora-seen.jsonl --pair zeroshot lora --json results/report-seen.json
 uv run uiground examples --preds $P/lora-heldout.jsonl --out docs/failures --n 8
+uv run python scripts/extra_stats.py   # Qwen-3B vs LoRA paired diffs, LoRA layout prior -> results/extra_stats.json
